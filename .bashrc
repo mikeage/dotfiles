@@ -507,7 +507,9 @@ export FZF_ALT_C_OPTS="--preview 'ls -la {}'"
 
 # Source interactive fzf bindings and shell integration
 if is_interactive; then
-	eval "$(fzf --bash)"
+	if command_exists fzf; then
+		eval "$(fzf --bash)"
+	fi
 	safe_source "${BASHRC_DIR}/fzf-git.sh/fzf-git.sh"
 	safe_source ~/.iterm2_shell_integration.bash
 	safe_source /usr/share/doc/fzf/examples/key-bindings.bash
