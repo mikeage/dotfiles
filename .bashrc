@@ -615,6 +615,19 @@ akeyless_cert() {
 	akeyless get-ssh-certificate --cert-username centos --cert-issuer-name "${AKEYLESS_CERT_ISSUER_PREFIX}/${cert_path}/${AKEYLESS_CERT_ISSUER_SUFFIX}" --public-key-file-path "$ssh_public_key" --legacy-signing-alg-name=true --token "$akeyless_token"
 }
 
+# Copy to clipboard using OSC52
+#
+copy() {
+	if [[ $# -ne 1 || ! -r $1 ]]; then
+		printf 'Usage: copy FILE\n' >&2
+		return 2
+	fi
+
+	local encoded
+	encoded=$(base64 -w0 -- "$1") || return
+	printf '\033]52;c;%s\a' "$encoded"
+}
+
 # Improved listening function
 listening() {
 	if [ $# -eq 0 ]; then
